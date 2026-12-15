@@ -7,13 +7,14 @@
     </title>
     <!-- Math.js Library for Parsing & Calculations -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.1/math.js"></script>
+    <script src=""></script>
     <!-- MathJax Library for Mathematical Rendering -->
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color:lightblue;
-            color:white;
+            background-color:gold;
+            color:black;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -21,16 +22,16 @@
             margin: 0;
         }
         .solver-card {
-            background:red;
+            background:aqua;
             padding: 30px;
             border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(23, 59, 100, 0.1);
             width: 100%;
             max-width: 500px;
         }
         h2 {
             margin-top: 0;
-            color: #333;
+            color:diamond;
             text-align: center;
         }
         .input-group {
@@ -41,13 +42,13 @@
         input[type="text"] {
             flex: 1;
             padding: 12px;
-            border: 1px solid #ccc;
+            border: 1px solid #54b01a;
             border-radius: 6px;
             font-size: 16px;
         }
         button {
             padding: 12px 20px;
-            background-color:aqua;
+            background-color:rgb(117, 187, 38);
             color: #fff;
             border: none;
             border-radius: 6px;
@@ -58,7 +59,7 @@
             background-color: #0056b3;
         }
         .output-box {
-            background: green;
+            background: #f8f9fa;
             border: 1px solid #e9ecef;
             border-radius: 6px;
             padding: 15px;
@@ -78,11 +79,11 @@
     <h2>Thierry AI V2.43.34</h2>
     
     <div class="input-group">
-        <input type="text" id="mathInput" placeholder="Enter problem (e.g. 5cm + 2inch or derivative('x^2', 'x'))">
-        <button onclick="solveProblem()">Solve</button>
+        <input type="text" id="Input" placeholder="Ask anything">
+        <button onclick="solveProblem()">ask</button>
     </div>
 
-    <div class="output-box" id="output">Thierry Is not yet read6</div>
+    <div class="output-box" id="output">Results will appear hear</div>
 
     <div class="examples">
         <strong>Supported Examples:</strong>
@@ -100,7 +101,7 @@
 
 <script>
     function solveProblem() {
-        const input = document.getElementById('mathInput').value;
+        const input = document.getElementById('Input').value;
         const outputDiv = document.getElementById('output');
 
         if (!input.trim()) {
@@ -116,19 +117,19 @@
             let formattedResult = math.format(result, { precision: 14 });
             
             // Render result cleanly
-            outputDiv.innerHTML = `<strong>Result:</strong> ${formattedResult}`;
+            outputDiv.innerHTML = `<strong>Calculated Results  :</strong> ${formattedResult}`;
 
             // Re-render math typesetting if LaTeX output is returned
             if (window.MathJax) {
                 MathJax.typesetPromise([outputDiv]);
             }
         } catch (error) {
-            outputDiv.innerHTML = `<span style='color:red;'><strong>Error:</strong> ${error.message}</span>`;
+            outputDiv.innerHTML = `<span style='color:green;'><strong>Error:</strong> ${error.message}</span>`;
         }
     }
 
     // Allow pressing "Enter" key to trigger solving
-    document.getElementById("mathInput").addEventListener("keyup", function(event) {
+    document.getElementById("Input").addEventListener("keyup", function(event) {
         if (event.key === "Enter") {
             solveProblem();
         }
